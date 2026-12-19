@@ -1,0 +1,31 @@
+/* Mekong Sower — full-viewport canvas, no page chrome over the game. */
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: #0b1d24;
+  overflow: hidden;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+#stage {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(120% 90% at 50% 0%, #17384a 0%, #0b1d24 62%, #06141b 100%);
+}
+#game {
+  display: block;
+  width: 100vw;
+  height: 100vh;
+  touch-action: none;
+  cursor: crosshair;
+}
+#fallback {
+  color: #e8f3ee;
+  text-align: center;
+  padding: 2rem;
+}
+#fallback h1 { letter-spacing: 0.14em; text-transform: uppercase; }

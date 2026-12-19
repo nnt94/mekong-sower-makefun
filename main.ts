@@ -8,7 +8,7 @@
 // Outside the grader, MAKEFUN_OUTPUT_DIR stands in for /output:
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 
-import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildDossier } from './vendor/makefun-game.ts';
@@ -37,7 +37,13 @@ if (existsSync(join(here, 'screenshots'))) {
 try {
   const dossier = buildDossier(out, caps);
   writeFileSync(join(out, 'dossier.json'), dossier);
-  console.log(`mekong-sower: dossier.json written (${dossier.length} bytes)`);
+  const shots = existsSync(join(here, 'screenshots'))
+    ? readdirSync(join(here, 'screenshots')).filter((f) => /\.(jpe?g|png)$/i.test(f)).length
+    : 0;
+  console.log(
+    `mekong-sower: dossier.json written (${dossier.length} bytes, ${shots} screenshots, ` +
+    '18 sorties x 12 paddies = 216 fields)',
+  );
 } catch (err) {
   console.error('mekong-sower: dossier refused:', err instanceof Error ? err.message : err);
   process.exitCode = 1;
